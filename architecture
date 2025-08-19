@@ -1,0 +1,38 @@
+                ┌─────────────────────┐
+                │   Client / Frontend │
+                └──────────┬──────────┘
+                           │  HTTP Request
+                           ▼
+                    ┌────────────┐
+                    │   Routes   │  (authRoutes.js / eventRoutes.js / participantRoutes.js)
+                    └──────┬─────┘
+                           │  Calls controller based on route
+                           ▼
+                  ┌─────────────────┐
+                  │   Controllers   │  (authController.js / eventController.js / participantController.js)
+                  └──────┬──────────┘
+                           │  Business logic & request handling
+                           ▼
+              ┌───────────────────────┐
+              │      Middleware       │  (authMiddleware.js / roleMiddleware.js)
+              └──────────┬────────────┘
+                           │  Auth/Role checks before proceeding
+                           ▼
+               ┌──────────────────────┐
+               │       Models         │  (userModel.js / eventModel.js)
+               └──────────┬───────────┘
+                           │  In-memory data operations
+                           ▼
+             ┌────────────────────────┐
+             │       Services         │  (emailService.js)
+             └──────────┬─────────────┘
+                           │  External services (send email)
+                           ▼
+                  ┌──────────────┐
+                  │   Response   │  (success/error via utils/errorHandler.js)
+                  └──────┬───────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │   Client / Frontend │
+                └─────────────────────┘

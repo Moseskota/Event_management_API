@@ -1,0 +1,109 @@
+User registration
+
+Client (Frontend) 
+      │
+      ▼
+authRoutes.js  ──────────────►  authController.registerUser()
+                                    │
+                                    ▼
+                        Validate input (utils/validators.js)
+                                    │
+                                    ▼
+                          Hash password (bcrypt)
+                                    │
+                                    ▼
+              Store user in memory (models/userModel.js)
+                                    │
+                                    ▼
+            Send welcome email (services/emailService.js)
+                                    │
+                                    ▼
+                   Respond with success + JWT token
+
+
+====================================================================================
+
+Login – POST /login
+
+Client
+  │
+  ▼
+authRoutes.js  ──────────────►  authController.loginUser()
+                                    │
+                                    ▼
+                        Find user in memory (userModel.js)
+                                    │
+                                    ▼
+                      Compare password (bcrypt.compare)
+                                    │
+                                    ▼
+                         Generate JWT token (config/jwt.js)
+                                    │
+                                    ▼
+                   Respond with success + token
+====================================================================================
+
+Event Creation – POST /events (Organizer only)
+
+Client (Organizer)
+      │
+      ▼
+eventRoutes.js  ──────────────►  authMiddleware.js
+                                  roleMiddleware.js
+                                    │
+                                    ▼
+                      eventController.createEvent()
+                                    │
+                                    ▼
+                 Validate event data (utils/validators.js)
+                                    │
+                                    ▼
+            Store event in memory (models/eventModel.js)
+                                    │
+                                    ▼
+              Respond with event details (JSON)
+========================================================================================
+
+Event Registration – POST /events/:id/register
+
+Client (Attendee)
+      │
+      ▼
+participantRoutes.js  ───────►  authMiddleware.js
+                                    │
+                                    ▼
+           participantController.registerForEvent()
+                                    │
+                                    ▼
+             Fetch event by ID (models/eventModel.js)
+                                    │
+                                    ▼
+        Add attendee to participant list (in-memory)
+                                    │
+                                    ▼
+       Send confirmation email (services/emailService.js)
+                                    │
+                                    ▼
+                  Respond with success message
+========================================================================================
+
+Event Update/Delete – PUT /events/:id, DELETE /events/:id
+
+Client (Organizer)
+      │
+      ▼
+eventRoutes.js  ──────────────►  authMiddleware.js
+                                  roleMiddleware.js
+                                    │
+                                    ▼
+             eventController.updateEvent() / deleteEvent()
+                                    │
+                                    ▼
+                 Find event in memory (eventModel.js)
+                                    │
+                                    ▼
+      Update or remove event from in-memory store
+                                    │
+                                    ▼
+                 Respond with updated list / success
+============================================================================================
